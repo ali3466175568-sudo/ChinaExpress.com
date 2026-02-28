@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China Express - Premium Laptop Parts</title>
+    <meta name="description" content="Your ultimate destination for premium laptop parts. Find high-quality keyboards, motherboards, screens, and mouse pads for HP, Dell, and Asus.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Dynamic Background Elements -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i class='bx bx-laptop'></i>
+                <span>China<span class="highlight">Express</span></span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search for laptop parts...">
+                <button><i class='bx bx-search'></i></button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#products">Products</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn cart-btn" id="cart-btn" aria-label="Shopping Cart">
+                    <i class='bx bx-cart-alt'></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Cart (Drawer) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="icon-btn close-cart" id="close-cart"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically injected here -->
+            <div class="empty-cart-message">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout <i class='bx bx-right-arrow-alt'></i></button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge">New Arrivals 🔥</span>
+                    <h1>Next-Gen <br><span class="highlight text-gradient">Laptop Parts</span></h1>
+                    <p>Upgrade your machine with premium motherboards, responsive keyboards, vibrant screens, and precision mouse pads. Optimized for HP, Dell, and Asus.</p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn btn-primary">Shop Now <i class='bx bx-trending-up'></i></a>
+                        <a href="#categories" class="btn btn-secondary">Explore Brands</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="glass-card hero-image-card">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&q=80&w=800" alt="Premium Laptop Showcase">
+                        <div class="floating-badge top-left"><i class='bx bxl-hp'></i> HP Ready</div>
+                        <div class="floating-badge bottom-right"><i class='bx bx-chip'></i> Max Performance</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands / Categories Section -->
+        <section class="categories section-padding" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Shop by <span class="highlight">Brand</span></h2>
+                    <p>Find the exact fit for your specific laptop model.</p>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card brand-card">
+                        <i class='bx bxl-hp'></i>
+                        <h3>HP Parts</h3>
+                        <p>Omen, Envy, Pavilion</p>
+                    </div>
+                    <div class="category-card brand-card">
+                        <i class='bx bxl-dell'></i>
+                        <h3>Dell Parts</h3>
+                        <p>XPS, Alienware, Inspiron</p>
+                    </div>
+                    <div class="category-card brand-card">
+                        <i class='bx bx-laptop'></i>
+                        <h3>Asus Parts</h3>
+                        <p>ROG, ZenBook, VivoBook</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Features Section -->
+        <section class="products section-padding" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured <span class="highlight text-gradient">Components</span></h2>
+                    <p>Highest quality replacements to bring your laptop back to life.</p>
+                </div>
+                
+                <!-- Category Filter -->
+                <div class="product-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="motherboard">Motherboards</button>
+                    <button class="filter-btn" data-filter="keyboard">Keyboards</button>
+                    <button class="filter-btn" data-filter="screen">Screens</button>
+                    <button class="filter-btn" data-filter="mousepad">Mouse Pads</button>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Banner -->
+        <section class="features-banner section-padding">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class='bx bx-shield-quarter'></i></div>
+                        <h4>1 Year Warranty</h4>
+                        <p>On all premium parts</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class='bx bx-package'></i></div>
+                        <h4>Express Shipping</h4>
+                        <p>Fast delivery globally</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class='bx bx-support'></i></div>
+                        <h4>24/7 Support</h4>
+                        <p>Technical assistance included</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class='bx bx-check-shield'></i></div>
+                        <h4>100% Genuine</h4>
+                        <p>Verified OEM replacements</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col brand-col">
+                <a href="#" class="logo">
+                    <i class='bx bx-laptop'></i>
+                    <span>China<span class="highlight">Express</span></span>
+                </a>
+                <p>Elevating your computing experience with premium, reliable replacement parts for the world's leading laptop brands.</p>
+                <div class="social-links">
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-github'></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Motherboards</a></li>
+                    <li><a href="#">Keyboards</a></li>
+                    <li><a href="#">LCD Screens</a></li>
+                    <li><a href="#">Mouse Pads</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Brands</h4>
+                <ul>
+                    <li><a href="#">HP Omen & Pavilion</a></li>
+                    <li><a href="#">Dell XPS & Inspiron</a></li>
+                    <li><a href="#">Asus ROG & ZenBook</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Installation Guides</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 China Express. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
